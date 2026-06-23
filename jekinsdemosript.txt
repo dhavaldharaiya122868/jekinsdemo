@@ -1,0 +1,37 @@
+pipeline {
+agent any
+
+```
+stages {
+    stage('Clone Repository') {
+        steps {
+            git branch: 'main',
+                url: 'https://github.com/dhavaldharaiya122868/jekinsdemo.git'
+        }
+    }
+
+    stage('Check Files') {
+        steps {
+            sh 'ls -la'
+        }
+    }
+
+    stage('Validate HTML') {
+        steps {
+            sh 'test -f index.html'
+            echo 'index.html found successfully!'
+        }
+    }
+}
+
+post {
+    success {
+        echo 'Build completed successfully.'
+    }
+    failure {
+        echo 'Build failed.'
+    }
+}
+```
+
+}
